@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflex3a</title>
+<style>
+  :root{
+    --jugyu-blue:#0070c0; --jugyu-yellow:#f2d000; --jugyu-green:#00b050;
+    --jugyu-orange:#ffc000; --jugyu-red:#ff2a2a; --jugyu-black:#1a1a1a;
+    --dark-green:#335c00; --mid-green:#5b8a1a; --soft-green:#d1fada;
+    --pale-green:#eaf7e4; --bg:#f2faee;
+    --gold:#f6c431; --gold-deep:#c8900a; --silver:#cfd6dd; --silver-deep:#8d99a6;
+    --bronze:#d8955a; --bronze-deep:#9c5b27;
+    --ink:#1d2b12; --muted:#5c6b4f;
+    --font: "Segoe UI", "Trebuchet MS", "DejaVu Sans", Verdana, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    font-family:var(--font); color:var(--ink);
+    background:
+      radial-gradient(circle at 8% 95%, rgba(0,112,192,.10), transparent 30%),
+      radial-gradient(circle at 95% 10%, rgba(255,42,42,.08), transparent 30%),
+      linear-gradient(160deg, #f6fbf2 0%, var(--bg) 55%, var(--soft-green) 100%);
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:relative; flex:0 0 auto;
+    background:linear-gradient(100deg, #2b4f00 0%, var(--dark-green) 55%, #3f6d08 100%);
+    color:#fff; padding:1vh 2vw 1.2vh; overflow:hidden;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);
+  }
+  .colorstrip{display:flex;height:.9vh;min-height:6px}
+  .colorstrip span{flex:1}
+  .hwrap{display:flex;align-items:center;gap:2vw;position:relative;z-index:1}
+  .brand{display:flex;flex-direction:column;line-height:1}
+  .jugyu{
+    font-weight:900; font-size:clamp(40px, 7.2vh, 86px); letter-spacing:.04em;
+    text-shadow:0 3px 0 rgba(0,0,0,.35), 0 0 18px rgba(255,255,255,.15);
+  }
+  .jugyu span{display:inline-block}
+  .slogan{font-size:clamp(13px,1.9vh,22px); font-weight:700; opacity:.95; margin-top:.4vh; letter-spacing:.02em}
+  .titles{flex:1; text-align:center}
+  .titles h1{
+    margin:0; font-size:clamp(30px,5.6vh,68px); font-weight:900; letter-spacing:.03em;
+    text-transform:uppercase; text-shadow:0 3px 0 rgba(0,0,0,.3);
+  }
+  .titles .school{font-size:clamp(12px,1.8vh,21px); opacity:.92; margin-top:.3vh; font-weight:600}
+  .sats{display:flex;gap:1vw;align-items:center}
+  .sat{
+    --c:#fff; width:clamp(34px,6.2vh,74px); aspect-ratio:1; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff 0 8%, color-mix(in srgb, var(--c) 70%, #fff) 22%, var(--c) 60%, color-mix(in srgb, var(--c) 70%, #000) 100%);
+    box-shadow:0 0 0 .35vh rgba(255,255,255,.55), 0 0 2.2vh var(--c), inset 0 -.6vh 1vh rgba(0,0,0,.25);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  .sat:nth-child(2){animation-delay:.4s}.sat:nth-child(3){animation-delay:.8s}
+  .sat:nth-child(4){animation-delay:1.2s}.sat:nth-child(5){animation-delay:1.6s}
+  @keyframes pulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.08);filter:brightness(1.25)}}
+  @media (prefers-reduced-motion: reduce){.sat{animation:none}}
+
+  /* ---------- Layout ---------- */
+  main{flex:1 1 auto; display:flex; gap:1.2vw; padding:1.4vh 1.2vw 1.4vh; min-height:0}
+  aside{
+    flex:0 0 clamp(250px, 19vw, 370px); display:flex; flex-direction:column; gap:1.2vh; min-height:0;
+  }
+  aside > *{flex-shrink:0}
+  aside{overflow-y:auto}
+  .card{
+    background:#fff; border-radius:18px; padding:1.6vh 1.1vw;
+    box-shadow:0 4px 14px rgba(30,60,10,.14); border:2px solid #d9ecc9;
+  }
+  .card h2{margin:0 0 1vh; font-size:clamp(17px,2.5vh,28px); color:var(--dark-green); display:flex; align-items:center; gap:.5em}
+  .card h2 .dot{width:.8em;height:.8em;border-radius:50%;background:var(--jugyu-red);
+    box-shadow:0 0 .5em var(--jugyu-red); display:inline-block}
+  label{display:block; font-weight:800; font-size:clamp(13px,1.9vh,20px); color:var(--dark-green); margin:1vh 0 .4vh}
+  input[type=text]{
+    width:100%; font:inherit; font-size:clamp(18px,2.9vh,32px); font-weight:700; color:var(--ink);
+    padding:.8vh .6vw; border:3px solid #bcd9a3; border-radius:12px; background:#fbfff8; outline:none;
+  }
+  input[type=text]:focus{border-color:var(--jugyu-blue); box-shadow:0 0 0 4px rgba(0,112,192,.18)}
+  input.invalid{border-color:#d32020; background:#fff4f4}
+  .err{color:#c01818; font-weight:700; font-size:clamp(12px,1.6vh,16px); min-height:1.2em; margin-top:.3vh}
+  .btn{
+    font:inherit; font-weight:800; cursor:pointer; border:none; border-radius:12px;
+    padding:1vh .8vw; font-size:clamp(14px,2vh,21px);
+  }
+  .btn-add{
+    width:100%; margin-top:1.4vh; color:#fff; font-size:clamp(18px,2.8vh,30px); padding:1.3vh .8vw;
+    background:linear-gradient(180deg,#4c9a12,var(--dark-green)); box-shadow:0 4px 0 #1f3800;
+  }
+  .btn-add:active{transform:translateY(2px); box-shadow:0 2px 0 #1f3800}
+  .tools{display:flex; flex-direction:column; gap:.8vh}
+  .tools .row{display:flex; gap:.6vw}
+  .tools .btn{flex:1; background:#eef6e6; color:var(--dark-green); border:2px solid #c6e0b0; font-size:clamp(12px,1.7vh,17px); padding:.8vh .4vw}
+  .tools .btn:hover{background:#e2f0d6}
+  .tools .btn.danger{background:#fff0f0; color:#a31616; border-color:#f0bcbc}
+  .hint{font-size:clamp(11px,1.45vh,15px); color:var(--muted); line-height:1.35}
+  .stats{display:flex; gap:.6vw}
+  .stat{flex:1; text-align:center; background:var(--pale-green); border-radius:12px; padding:.6vh .2vw}
+  .stat b{display:block; font-size:clamp(20px,3.2vh,36px); color:var(--dark-green); line-height:1.1}
+  .stat span{font-size:clamp(10px,1.4vh,14px); color:var(--muted); font-weight:700}
+
+  /* ---------- Leaderboard ---------- */
+  section.board{
+    flex:1 1 auto; min-width:0; display:flex; flex-direction:column; min-height:0;
+    background:#fff; border-radius:22px; border:3px solid #cfe6bd;
+    box-shadow:0 6px 20px rgba(30,60,10,.16); overflow:hidden;
+  }
+  .cols, .entry{
+    display:grid; grid-template-columns: var(--w-rank) minmax(0,1fr) var(--w-class) var(--w-score) var(--w-del);
+    align-items:center; column-gap:1vw; padding:0 1.2vw;
+  }
+  :root{ --w-rank:clamp(90px,8vw,170px); --w-class:clamp(110px,11vw,240px); --w-score:clamp(120px,12vw,260px); --w-del:clamp(36px,3vw,60px); }
+  .cols{
+    flex:0 0 auto; background:var(--dark-green); color:#eaf7e4; font-weight:800;
+    font-size:clamp(14px,2.3vh,26px); text-transform:uppercase; letter-spacing:.06em; height:5.2vh; min-height:34px;
+  }
+  .cols .c-score{text-align:right; padding-right:.4vw}
+  .cols .c-rank{text-align:center}
+  .rows{flex:1 1 auto; min-height:0; position:relative; display:flex; flex-direction:column}
+  .entry{
+    height:var(--row-h, 90px); flex:0 0 auto;
+    border-bottom:2px solid #e3efd8; font-weight:800;
+    font-size:calc(var(--row-h, 90px) * .46);
+  }
+  .entry:nth-child(even){background:#f7fbf3}
+  .entry .rank{display:flex;justify-content:center}
+  .badge{
+    width:calc(var(--row-h, 90px) * .72); height:calc(var(--row-h, 90px) * .72); border-radius:50%;
+    display:flex;align-items:center;justify-content:center; font-weight:900;
+    font-size:calc(var(--row-h, 90px) * .40); color:var(--dark-green);
+    background:#e6f2da; border:3px solid #c5dfae;
+  }
+  .entry .name{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:.01em}
+  .entry .class{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#2f4a17}
+  .entry .score{
+    text-align:right; padding-right:.4vw; font-weight:900; font-variant-numeric:tabular-nums;
+    font-size:calc(var(--row-h, 90px) * .60); color:var(--jugyu-blue);
+  }
+  .del{
+    justify-self:end; width:calc(var(--row-h, 90px) * .42); height:calc(var(--row-h, 90px) * .42);
+    border-radius:50%; border:none; cursor:pointer; background:transparent; color:#b9c6ad;
+    font-size:calc(var(--row-h, 90px) * .30); line-height:1; font-weight:900;
+  }
+  .del:hover{background:#ffe3e3; color:#c01818}
+
+  .entry.gold{background:linear-gradient(90deg,#fff3bf 0%, #ffe27a 60%, #fff0b0 100%) !important; box-shadow:inset 8px 0 0 var(--gold-deep)}
+  .entry.gold .badge{background:radial-gradient(circle at 35% 30%, #fff6c8, var(--gold) 55%, var(--gold-deep)); color:#5a3d00; border-color:#b9850a; box-shadow:0 0 1.2vh rgba(246,196,49,.8)}
+  .entry.gold .score{color:#8a5d00}
+  .entry.silver{background:linear-gradient(90deg,#f1f3f6 0%, #d8dee5 60%, #eef1f4 100%) !important; box-shadow:inset 8px 0 0 var(--silver-deep)}
+  .entry.silver .badge{background:radial-gradient(circle at 35% 30%, #ffffff, var(--silver) 55%, var(--silver-deep)); color:#2f3842; border-color:#8d99a6}
+  .entry.silver .score{color:#3b4652}
+  .entry.bronze{background:linear-gradient(90deg,#fbe6d3 0%, #efbf95 60%, #f8dcc4 100%) !important; box-shadow:inset 8px 0 0 var(--bronze-deep)}
+  .entry.bronze .badge{background:radial-gradient(circle at 35% 30%, #ffe3cc, var(--bronze) 55%, var(--bronze-deep)); color:#4d2a0e; border-color:#9c5b27}
+  .entry.bronze .score{color:#7a4318}
+  .medal{height:.5em; width:.5em; margin-right:.1em; vertical-align:-.02em; display:inline-block}
+  .entry.flash{animation:flash 1.6s ease-out}
+  @keyframes flash{0%{outline:6px solid var(--jugyu-yellow); outline-offset:-6px}100%{outline:6px solid transparent; outline-offset:-6px}}
+
+  .empty{
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2vh;
+    color:var(--muted); font-size:clamp(22px,4vh,46px); font-weight:800; text-align:center; padding:2vh;
+  }
+  .empty .esats{display:flex; gap:1.5vw}
+  .empty .sat{width:clamp(40px,8vh,90px)}
+
+  .pager{
+    flex:0 0 auto; display:none; align-items:center; justify-content:center; gap:1.2vw;
+    background:var(--pale-green); border-top:2px solid #d5e9c5; height:5vh; min-height:34px;
+    font-weight:800; font-size:clamp(13px,2vh,22px); color:var(--dark-green);
+  }
+  .pager.show{display:flex}
+  .pager button{font:inherit; border:2px solid #bcd9a3; background:#fff; border-radius:10px; padding:.2vh .8vw; cursor:pointer; color:var(--dark-green)}
+  .pager .prog{width:16vw; height:.8vh; background:#d5e9c5; border-radius:1vh; overflow:hidden}
+  .pager .prog i{display:block; height:100%; width:0; background:var(--jugyu-orange)}
+
+  /* ---------- Modal ---------- */
+  .overlay{position:fixed; inset:0; background:rgba(10,20,5,.55); display:none; align-items:center; justify-content:center; z-index:50}
+  .overlay.show{display:flex}
+  .modal{background:#fff; border-radius:20px; padding:3vh 2.4vw; width:min(640px,90vw); box-shadow:0 20px 60px rgba(0,0,0,.4); border-top:10px solid var(--dark-green)}
+  .modal h3{margin:0 0 1.2vh; font-size:clamp(22px,3.4vh,36px); color:var(--dark-green)}
+  .modal p{margin:0 0 2vh; font-size:clamp(16px,2.3vh,24px); line-height:1.4}
+  .modal .actions{display:flex; justify-content:flex-end; gap:1vw; flex-wrap:wrap}
+  .modal .btn{background:#eef6e6; color:var(--dark-green); border:2px solid #c6e0b0; font-size:clamp(15px,2.1vh,22px)}
+  .modal .btn.danger{background:#c81e1e; color:#fff; border-color:#c81e1e}
+  .modal .btn.primary{background:var(--dark-green); color:#fff; border-color:var(--dark-green)}
+
+  .toast{
+    display:none; background:#1f3800; color:#fff; padding:.8vh .8vw; border-radius:12px; font-weight:800;
+    font-size:clamp(12px,1.7vh,18px); text-align:center;
+  }
+  .toast.show{display:block}
+  body.display-only .toast{display:none !important}
+
+  @media (max-width: 820px){
+    body{overflow:auto}
+    main{flex-direction:column}
+    aside{flex:0 0 auto}
+    section.board{min-height:70vh}
+    .sats{display:none}
+  }
+  /* ---------- Display-only (TV) mode ---------- */
+  body.display-only aside{display:none}
+  body.display-only .del{visibility:hidden}
+  body.display-only{ --w-del:0px; }
+
+  /* ---------- Sync status ---------- */
+  .sync{
+    position:fixed; right:1vw; bottom:.8vh; z-index:40; display:flex; align-items:center; gap:.45em;
+    font-size:clamp(11px,1.5vh,16px); font-weight:800; color:#3d5228;
+    background:rgba(255,255,255,.82); border:1px solid #cfe6bd; border-radius:999px; padding:.35vh .7vw;
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
+  }
+  .sync i{width:.8em;height:.8em;border-radius:50%;background:#9aa596;display:inline-block}
+  .sync.online i{background:#2fb344; box-shadow:0 0 .5em #2fb344}
+  .sync.offline{color:#8a3b00; background:#fff3e0; border-color:#f2c48a}
+  .sync.offline i{background:#f08c00}
+  .sync.busy i{background:#2f8fe0}
+  .hdrbtn{
+    font:inherit; font-weight:800; cursor:pointer; color:#fff; background:rgba(255,255,255,.14);
+    border:2px solid rgba(255,255,255,.45); border-radius:12px; padding:.6vh .8vw; font-size:clamp(12px,1.7vh,18px);
+    white-space:nowrap;
+  }
+  .hdrbtn:hover{background:rgba(255,255,255,.26)}
+  .showform{
+    position:fixed; left:1vw; bottom:.8vh; z-index:40; display:none;
+    font:inherit; font-weight:800; cursor:pointer; color:#3d5228; background:rgba(255,255,255,.82);
+    border:1px solid #cfe6bd; border-radius:999px; padding:.35vh .8vw; font-size:clamp(11px,1.5vh,16px);
+  }
+  body.display-only .showform{display:block}
+  .notice{font-size:clamp(11px,1.45vh,15px); color:#8a3b00; font-weight:700}
+</style>
+</head>
+<body>
+<div class="colorstrip" aria-hidden="true">
+  <span style="background:#0070c0"></span><span style="background:#f2d000"></span><span style="background:#00b050"></span>
+  <span style="background:#ffc000"></span><span style="background:#ff2a2a"></span>
+</div>
+<header>
+  <div class="hwrap">
+    <div class="brand">
+      <div class="jugyu" aria-label="Jugyu">
+        <span style="color:#4aa3ee">J</span><span style="color:#ffe14d">U</span><span style="color:#3fd47a">G</span><span style="color:#ffc83d">Y</span><span style="color:#ff5a5a">U</span>
+      </div>
+      <div class="slogan">Mert jugyusnak lenni jó!</div>
+    </div>
+    <div class="titles">
+      <h1>⚡ Reflex3a ⚡</h1>
+      <div class="school">SZTE Juhász Gyula Gyakorló Általános és Alapfokú Művészeti Iskolája · Fabatkavásár</div>
+    </div>
+    <button type="button" class="hdrbtn" id="btnDisplay" title="Az űrlap elrejtése, csak a ranglista látszik (TV-hez)">📺 Csak ranglista</button>
+    <div class="sats" aria-hidden="true">
+      <div class="sat" style="--c:#2f8fe0"></div>
+      <div class="sat" style="--c:#f2d000"></div>
+      <div class="sat" style="--c:#1fbf5f"></div>
+      <div class="sat" style="--c:#ffc000"></div>
+      <div class="sat" style="--c:#ff3b3b"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <aside>
+    <form class="card" id="entryForm" autocomplete="off" novalidate>
+      <h2><span class="dot"></span>Új eredmény</h2>
+      <label for="fName">Név</label>
+      <input type="text" id="fName" maxlength="40" placeholder="pl. Kovács Anna">
+      <label for="fClass">Osztály</label>
+      <input type="text" id="fClass" maxlength="12" placeholder="pl. 3.a">
+      <label for="fScore">Pontszám</label>
+      <input type="text" id="fScore" inputmode="decimal" maxlength="8" placeholder="pl. 42">
+      <div class="err" id="formErr" role="alert"></div>
+      <button type="submit" class="btn btn-add">＋ Hozzáadás</button>
+    </form>
+
+    <div class="card stats">
+      <div class="stat"><b id="stCount">0</b><span>játékos</span></div>
+      <div class="stat"><b id="stBest">–</b><span>legjobb pont</span></div>
+    </div>
+
+    <div class="card tools">
+      <div class="row">
+        <button class="btn" id="btnExportJson" type="button" title="Mentés JSON fájlba">⬇ Mentés (JSON)</button>
+        <button class="btn" id="btnExportCsv" type="button" title="Mentés CSV fájlba (Excel)">⬇ CSV</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="btnImport" type="button">⬆ Betöltés fájlból</button>
+        <button class="btn" id="btnFull" type="button">⛶ Teljes képernyő</button>
+      </div>
+      <div class="row">
+        <button class="btn danger" id="btnClear" type="button">🗑 Lista törlése</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+      <input type="file" id="fileImport" accept=".json,.csv,application/json,text/csv" hidden>
+      <div class="hint">Közös online lista: minden eszközön ugyanaz látszik. Hibás sor: ✕ a sor végén. Enter = hozzáadás.</div>
+      <div class="notice" id="storageNotice" hidden>A böngésző helyi tárolója nem érhető el – az adatok csak az online listában és ebben az ablakban maradnak meg.</div>
+    </div>
+  </aside>
+
+  <section class="board" aria-label="Ranglista">
+    <div class="cols">
+      <div class="c-rank">Hely</div><div>Név</div><div>Osztály</div><div class="c-score">Pontszám</div><div></div>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="pager" id="pager">
+      <button type="button" id="pgPrev" aria-label="Előző oldal">◀</button>
+      <span id="pgInfo">1 / 1. oldal</span>
+      <div class="prog"><i id="pgProg"></i></div>
+      <button type="button" id="pgNext" aria-label="Következő oldal">▶</button>
+      <button type="button" id="pgAuto" title="Automatikus lapozás be/ki">⏸</button>
+    </div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <div class="actions" id="mActions"></div>
+  </div>
+</div>
+<div class="sync" id="sync" title="Szinkronizálás állapota"><i></i><span id="syncText">kapcsolódás…</span></div>
+<button type="button" class="showform" id="btnShowForm">✎ Űrlap megjelenítése</button>
+
+<script>
+(function(){
+  'use strict';
+  // ---------- config ----------
+  var REMOTE_KEY = 'jugyureflex17785668';
+  var REMOTE_URL = 'https://textdb.dev/api/data/' + REMOTE_KEY;
+  var LS_KEY = 'reflex3a:shared:' + REMOTE_KEY + ':v2';   // namespaced local cache
+  var LS_VIEW = 'reflex3a:shared:' + REMOTE_KEY + ':view'; // display-only mode flag
+  var POLL_MS = 4000;
+  var NET_TIMEOUT_MS = 8000;
+  var PAGE_MS = 9000;
+  var MIN_ROW = 58;     // px, below this we paginate
+  var MAX_ROW = 170;    // px
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fName = $('fName'), fClass = $('fClass'), fScore = $('fScore'), formErr = $('formErr');
+  var rowsEl = $('rows'), pager = $('pager');
+
+  // ---------- local storage (with in-memory fallback) ----------
+  var memStore = {};
+  var lsOK = (function(){
+    try{ var k = LS_KEY + ':test'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return true; }
+    catch(e){ return false; }
+  })();
+  function lsGet(k){
+    if(lsOK){ try{ return localStorage.getItem(k); }catch(e){ lsOK = false; } }
+    return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+  }
+  function lsSet(k, v){
+    memStore[k] = v;
+    if(lsOK){ try{ localStorage.setItem(k, v); }catch(e){ lsOK = false; } }
+    if(!lsOK && $('storageNotice')) $('storageNotice').hidden = false;
+  }
+
+  // ---------- state ----------
+  // doc = { v:2, epoch:N, entries:[{id,name,cls,score,ts,epoch}], deleted:{id: clearedAtEpoch} }
+  // epoch = how many "Lista törlése" happened (max wins). An entry is visible if
+  //   entry.epoch >= doc.epoch  AND  (no tombstone OR tombstone epoch < entry.epoch)
+  var state = { doc: emptyDoc(), pendingAdds: [], pendingDels: [], pendingClears: 0 };
+  var online = null;          // null = unknown, true/false
+  var syncing = false, syncQueued = false;
+  var page = 0, pages = 1, perPage = 10;
+  var autoRotate = true, pageStart = Date.now();
+  var highlightId = null;
+  var pendingImport = null;
+
+  function emptyDoc(){ return { v: 2, epoch: 0, entries: [], deleted: {} }; }
+  function uid(){
+    var rnd = '';
+    try{
+      if(window.crypto && crypto.getRandomValues){
+        var a = new Uint32Array(3); crypto.getRandomValues(a);
+        rnd = Array.prototype.map.call(a, function(x){ return x.toString(36); }).join('');
+      }
+    }catch(e){}
+    if(!rnd) rnd = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    return Date.now().toString(36) + '-' + rnd;
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  function validEntry(e){
+    return e && typeof e.name === 'string' && (typeof e.cls === 'string' || typeof e.cls === 'number') &&
+           isFinite(Number(e.score)) && Number(e.score) >= 0;
+  }
+  function normalizeEntry(e){
+    return { id: e.id ? String(e.id) : uid(), name: String(e.name).trim(), cls: String(e.cls).trim(),
+             score: Number(e.score), ts: Number(e.ts) || Date.now(), epoch: Number(e.epoch) || 0 };
+  }
+  function parseDoc(text){
+    if(text === null || text === undefined) return emptyDoc();
+    text = String(text).trim();
+    if(!text) return emptyDoc();
+    var o;
+    try{ o = JSON.parse(text); }catch(e){ return null; } // unreadable -> don't clobber
+    if(Array.isArray(o)) o = { entries: o };
+    if(!o || typeof o !== 'object') return null;
+    var d = emptyDoc();
+    d.epoch = Math.max(0, Math.floor(Number(o.epoch) || 0));
+    if(Array.isArray(o.entries)) d.entries = o.entries.filter(validEntry).map(normalizeEntry);
+    if(o.deleted && typeof o.deleted === 'object' && !Array.isArray(o.deleted)){
+      Object.keys(o.deleted).forEach(function(id){ d.deleted[id] = Math.max(0, Math.floor(Number(o.deleted[id]) || 0)); });
+    }
+    return d;
+  }
+  function serializeDoc(d){
+    var del = {};
+    Object.keys(d.deleted).sort().forEach(function(k){ del[k] = d.deleted[k]; });
+    var ents = d.entries.slice().sort(function(a,b){ return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
+    return JSON.stringify({ app: 'reflex3a', v: 2, epoch: d.epoch, entries: ents, deleted: del });
+  }
+
+  // merge two docs: max epoch, union of entries by id, union of tombstones (max epoch)
+  function mergeDocs(a, b){
+    var out = emptyDoc();
+    out.epoch = Math.max(a.epoch, b.epoch);
+    var byId = {};
+    a.entries.concat(b.entries).forEach(function(e){
+      var p = byId[e.id];
+      if(!p || (e.epoch > p.epoch) || (e.epoch === p.epoch && e.ts < p.ts)) byId[e.id] = e;
+    });
+    out.entries = Object.keys(byId).map(function(k){ return byId[k]; });
+    [a.deleted, b.deleted].forEach(function(dd){
+      Object.keys(dd).forEach(function(id){
+        out.deleted[id] = (id in out.deleted) ? Math.max(out.deleted[id], dd[id]) : dd[id];
+      });
+    });
+    return out;
+  }
+
+  function isVisible(d, e){
+    if((e.epoch || 0) < d.epoch) return false;
+    if((e.id in d.deleted) && d.deleted[e.id] >= (e.epoch || 0)) return false;
+    return true;
+  }
+  function visibleEntries(){
+    return state.doc.entries.filter(function(e){ return isVisible(state.doc, e); });
+  }
+
+  // ---------- local cache ----------
+  function loadLocal(){
+    var raw = lsGet(LS_KEY);
+    if(!raw) return;
+    try{
+      var o = JSON.parse(raw);
+      var d = o && o.doc ? parseDoc(JSON.stringify(o.doc)) : null;
+      if(d) state.doc = d;
+      if(o && Array.isArray(o.pendingAdds)) state.pendingAdds = o.pendingAdds.map(String);
+      if(o && Array.isArray(o.pendingDels)) state.pendingDels = o.pendingDels.map(String);
+      state.pendingClears = Math.max(0, Math.floor(Number(o && o.pendingClears) || 0));
+    }catch(e){}
+  }
+  function saveLocal(){
+    lsSet(LS_KEY, JSON.stringify({ doc: state.doc, pendingAdds: state.pendingAdds,
+      pendingDels: state.pendingDels, pendingClears: state.pendingClears }));
+  }
+  function hasPending(){
+    return state.pendingAdds.length > 0 || state.pendingDels.length > 0 || state.pendingClears > 0;
+  }
+
+  // ---------- remote ----------
+  function fetchWithTimeout(url, opts){
+    opts = opts || {};
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    if(ctrl) opts.signal = ctrl.signal;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, NET_TIMEOUT_MS);
+    opts.cache = 'no-store';
+    return fetch(url, opts).then(function(r){
+      clearTimeout(timer);
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }, function(err){ clearTimeout(timer); throw err; });
+  }
+  function remoteRead(){
+    return fetchWithTimeout(REMOTE_URL + '?_=' + Date.now(), { method: 'GET' }).then(parseDoc);
+  }
+  function remoteWrite(d){
+    return fetchWithTimeout(REMOTE_URL, { method: 'POST',
+      headers: { 'Content-Type': 'application/json' }, body: serializeDoc(d) });
+  }
+
+  // Re-read remote, merge with local (+ unsynced local changes), write back if needed.
+  function sync(){
+    if(syncing){ syncQueued = true; return Promise.resolve(); }
+    syncing = true;
+    var inflightAdds = state.pendingAdds.slice(), inflightDels = state.pendingDels.slice(), inflightClears = state.pendingClears;
+    setSyncStatus('busy');
+    return remoteRead().then(function(remote){
+      if(remote === null) throw new Error('A távoli adat nem olvasható');
+      var localDoc = clone(state.doc);
+      var merged = mergeDocs(localDoc, remote);
+      // pendingClears is only a flag that a local clear still needs to be pushed;
+      // the epoch itself already lives in localDoc and survives via max().
+      // local deletes not yet pushed -> tombstone at current epoch
+      state.pendingDels.forEach(function(id){
+        merged.deleted[id] = Math.max(merged.deleted[id] || 0, merged.epoch);
+      });
+      // Local adds made while offline, before this device learned about a remote clear:
+      // if the add is still visible in the local doc but hidden in the merged doc because the
+      // remote epoch is higher, lift it into the new epoch so it is not lost.
+      // Adds hidden locally (a local clear happened after them) stay hidden.
+      state.pendingAdds.forEach(function(id){
+        var e = merged.entries.filter(function(x){ return x.id === id; })[0];
+        var le = localDoc.entries.filter(function(x){ return x.id === id; })[0];
+        if(!e || !le) return;
+        var delByUs = state.pendingDels.indexOf(id) >= 0;
+        if(isVisible(localDoc, le) && !delByUs && !isVisible(merged, e)){
+          e.epoch = merged.epoch;
+          if((id in merged.deleted) && merged.deleted[id] >= e.epoch) delete merged.deleted[id];
+        }
+      });
+
+      var changed = serializeDoc(merged) !== serializeDoc(remote);
+      state.doc = merged;
+      saveLocal();
+      render();
+      if(!changed) return null;
+      return remoteWrite(merged).then(function(){ return remoteRead(); }).then(function(check){
+        if(check){ state.doc = mergeDocs(state.doc, check); }
+      });
+    }).then(function(){
+      // success: merged & written -> pending changes are synced.
+      // Keep ids added/deleted while this sync was in flight.
+      state.pendingAdds = state.pendingAdds.filter(function(id){ return inflightAdds.indexOf(id) < 0; });
+      state.pendingDels = state.pendingDels.filter(function(id){ return inflightDels.indexOf(id) < 0; });
+      state.pendingClears = Math.max(0, state.pendingClears - inflightClears);
+      online = true;
+      saveLocal();
+    }).catch(function(err){
+      online = false;
+    }).then(function(){
+      syncing = false;
+      setSyncStatus();
+      render();
+      if(syncQueued){ syncQueued = false; setTimeout(sync, 50); }
+    });
+  }
+
+  function setSyncStatus(mode){
+    var el = $('sync'), t = $('syncText');
+    if(!el) return;
+    el.classList.remove('online', 'offline', 'busy');
+    if(mode === 'busy' && online !== false){ el.classList.add('busy'); t.textContent = 'szinkronizálás…'; return; }
+    if(online === true && !hasPending()){ el.classList.add('online'); t.textContent = 'online · közös lista'; }
+    else if(online === true){ el.classList.add('busy'); t.textContent = 'online · mentés…'; }
+    else if(online === false){ el.classList.add('offline'); t.textContent = hasPending() ? 'offline · helyi mentés, később szinkronizál' : 'offline · helyi mentés'; }
+    else { t.textContent = 'kapcsolódás…'; }
+  }
+
+  // ---------- sorting & ranking ----------
+  function sorted(){
+    return visibleEntries().sort(function(a,b){
+      if(b.score !== a.score) return b.score - a.score;
+      if(a.ts !== b.ts) return a.ts - b.ts; // holtverseny: aki előbb érte el, előrébb
+      return a.id < b.id ? -1 : 1;
+    });
+  }
+  function ranked(){
+    var list = sorted(), rank = 0, prev = null;
+    return list.map(function(e, i){
+      if(prev === null || e.score !== prev) rank = rank + 1; // közös helyezés, sűrű rangsor: 1, 2, 2, 3
+      prev = e.score;
+      return { e: e, rank: rank };
+    });
+  }
+  function fmtScore(n){
+    return Number.isInteger(n) ? String(n) : String(Math.round(n*100)/100).replace('.', ',');
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  // ---------- rendering ----------
+  var lastSig = '';
+  function render(force){
+    var list = ranked();
+    $('stCount').textContent = String(list.length);
+    $('stBest').textContent = list.length ? fmtScore(list[0].e.score) : '–';
+
+    var sig = JSON.stringify([page, highlightId, document.body.classList.contains('display-only'),
+      list.map(function(r){ return [r.e.id, r.e.name, r.e.cls, r.e.score, r.rank]; }), rowsEl.clientHeight, rowsEl.clientWidth]);
+    if(!force && sig === lastSig) return;
+    lastSig = sig;
+
+    if(!list.length){
+      pager.classList.remove('show');
+      rowsEl.innerHTML = '<div class="empty"><div class="esats">' +
+        '<div class="sat" style="--c:#2f8fe0"></div><div class="sat" style="--c:#f2d000"></div>' +
+        '<div class="sat" style="--c:#1fbf5f"></div><div class="sat" style="--c:#ffc000"></div>' +
+        '<div class="sat" style="--c:#ff3b3b"></div></div>' +
+        '<div>Még nincs eredmény.<br>Vidd fel az első játékost! ⬅</div></div>';
+      return;
+    }
+
+    var h = rowsEl.clientHeight;
+    var rowH;
+    if(h / list.length >= MIN_ROW){
+      pages = 1; perPage = list.length;
+      rowH = Math.min(MAX_ROW, Math.floor(h / list.length));
+    }else{
+      perPage = Math.max(1, Math.floor(h / MIN_ROW));
+      pages = Math.ceil(list.length / perPage);
+      rowH = Math.min(MAX_ROW, Math.floor(h / perPage));
+    }
+    if(page >= pages) page = pages - 1;
+    if(page < 0) page = 0;
+
+    var start = page * perPage;
+    var slice = list.slice(start, start + perPage);
+    rowsEl.style.setProperty('--row-h', rowH + 'px');
+
+    rowsEl.innerHTML = slice.map(function(r){
+      var medalCls = r.rank === 1 ? 'gold' : r.rank === 2 ? 'silver' : r.rank === 3 ? 'bronze' : '';
+            var flash = r.e.id === highlightId ? ' flash' : '';
+      return '<div class="entry ' + medalCls + flash + '" data-id="' + esc(r.e.id) + '">' +
+        '<div class="rank"><div class="badge">' + r.rank + '.</div></div>' +
+        '<div class="name" title="' + esc(r.e.name) + '">' + esc(r.e.name) + '</div>' +
+        '<div class="class">' + esc(r.e.cls) + '</div>' +
+        '<div class="score">' + esc(fmtScore(r.e.score)) + '</div>' +
+        '<button type="button" class="del" data-del="' + esc(r.e.id) + '" title="Sor törlése" aria-label="Sor törlése: ' + esc(r.e.name) + '">✕</button>' +
+      '</div>';
+    }).join('');
+
+    Array.prototype.forEach.call(rowsEl.querySelectorAll('.name, .class'), function(el){
+      var size = parseFloat(getComputedStyle(el).fontSize);
+      var guard = 0;
+      while(el.scrollWidth > el.clientWidth && size > 14 && guard++ < 30){
+        size *= 0.92; el.style.fontSize = size + 'px';
+      }
+    });
+
+    if(pages > 1){
+      pager.classList.add('show');
+      $('pgInfo').textContent = (start + 1) + '–' + (start + slice.length) + ' / ' + list.length + '  ·  ' + (page + 1) + '/' + pages + '. oldal';
+    }else{
+      pager.classList.remove('show');
+    }
+  }
+
+  // ---------- auto paging ----------
+  setInterval(function(){
+    if(pages <= 1 || !autoRotate){ $('pgProg').style.width = '0'; return; }
+    if($('overlay').classList.contains('show')) return;
+    var t = Date.now() - pageStart;
+    $('pgProg').style.width = Math.min(100, t / PAGE_MS * 100) + '%';
+    if(t >= PAGE_MS){ page = (page + 1) % pages; pageStart = Date.now(); render(); }
+  }, 200);
+
+  function gotoPageOf(id){
+    var list = ranked();
+    for(var i=0;i<list.length;i++){ if(list[i].e.id === id){ page = Math.floor(i / perPage); break; } }
+    pageStart = Date.now();
+  }
+
+  $('pgPrev').onclick = function(){ page = (page - 1 + pages) % pages; pageStart = Date.now(); render(); };
+  $('pgNext').onclick = function(){ page = (page + 1) % pages; pageStart = Date.now(); render(); };
+  $('pgAuto').onclick = function(){
+    autoRotate = !autoRotate; pageStart = Date.now();
+    this.textContent = autoRotate ? '⏸' : '▶';
+    toast(autoRotate ? 'Automatikus lapozás bekapcsolva' : 'Automatikus lapozás kikapcsolva');
+  };
+
+  // ---------- local mutations (applied to local doc, marked pending, then synced) ----------
+  function localAdd(name, cls, score){
+    var e = { id: uid(), name: name, cls: cls, score: score, ts: Date.now(), epoch: state.doc.epoch };
+    state.doc.entries.push(e);
+    state.pendingAdds.push(e.id);
+    saveLocal();
+    return e;
+  }
+  function localDelete(id){
+    state.doc.deleted[id] = Math.max(state.doc.deleted[id] || 0, state.doc.epoch);
+    if(state.pendingDels.indexOf(id) < 0) state.pendingDels.push(id);
+    saveLocal();
+  }
+  function localClear(){
+    state.doc.epoch += 1;
+    state.pendingClears += 1;
+    saveLocal();
+  }
+
+  // ---------- add ----------
+  function parseScore(s){
+    s = String(s).trim().replace(/\s+/g,'').replace(',', '.');
+    if(!/^\d+(\.\d+)?$/.test(s)) return null;
+    var n = Number(s);
+    return isFinite(n) && n >= 0 ? n : null;
+  }
+  function setErr(msg, field){
+    formErr.textContent = msg || '';
+    [fName, fClass, fScore].forEach(function(f){ f.classList.remove('invalid'); });
+    if(field){ field.classList.add('invalid'); field.focus(); }
+  }
+
+  $('entryForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = fName.value.trim(), cls = fClass.value.trim(), score = parseScore(fScore.value);
+    if(!name){ setErr('Add meg a nevet!', fName); return; }
+    if(!cls){ setErr('Add meg az osztályt!', fClass); return; }
+    if(score === null){ setErr('A pontszám 0 vagy annál nagyobb szám legyen!', fScore); return; }
+    setErr('');
+    // Show immediately; sync() first re-reads the remote and merges by id.
+    var e = localAdd(name, cls, score);
+    highlightId = e.id;
+    render();
+    gotoPageOf(e.id);
+    render();
+    fName.value = ''; fClass.value = ''; fScore.value = '';
+    fName.focus();
+    var hid = e.id;
+    setTimeout(function(){ if(highlightId === hid){ highlightId = null; render(); } }, 1800);
+    toast(name + ' (' + cls + ') – ' + fmtScore(score) + ' pont ✔');
+    sync();
+  });
+
+  // ---------- delete one ----------
+  rowsEl.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-del]');
+    if(!b) return;
+    var id = b.getAttribute('data-del');
+    var e = visibleEntries().filter(function(x){ return x.id === id; })[0];
+    if(!e) return;
+    confirmBox('Sor törlése', 'Biztosan törlöd ezt az eredményt?\n' + e.name + ' (' + e.cls + ') – ' + fmtScore(e.score) + ' pont',
+      [{label:'Mégse'}, {label:'Törlés', cls:'danger', fn:function(){
+        localDelete(id); render(); toast('Törölve: ' + e.name); sync();
+      }}]);
+  });
+
+  // ---------- clear all ----------
+  $('btnClear').onclick = function(){
+    var n = visibleEntries().length;
+    if(!n){ toast('A lista már üres.'); return; }
+    confirmBox('Lista törlése', 'Biztosan törlöd az ÖSSZES eredményt (' + n + ' db)? Ez minden eszközön (TV, laptop) törli a listát. Nem lehet visszavonni.\nÉrdemes előtte mentést készíteni (JSON).',
+      [{label:'Mégse'}, {label:'Igen, mindet törlöm', cls:'danger', fn:function(){
+        localClear(); page = 0; render(); toast('A lista törölve.'); sync();
+      }}]);
+  };
+
+  // ---------- export / import ----------
+  function download(filename, text, mime){
+    var blob = new Blob([text], {type: mime});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function stamp(){
+    var d = new Date(), p = function(n){ return (n<10?'0':'') + n; };
+    return d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+  }
+  $('btnExportJson').onclick = function(){
+    var vis = sorted();
+    if(!vis.length){ toast('Nincs mit menteni.'); return; }
+    download('reflex3a-ranglista-' + stamp() + '.json', JSON.stringify({app:'reflex3a', version:2, entries:vis}, null, 2), 'application/json');
+    toast('JSON mentés letöltve.');
+  };
+  function csvCell(v){
+    v = String(v);
+    return /[;"\n\r]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
+  }
+  $('btnExportCsv').onclick = function(){
+    var list = ranked();
+    if(!list.length){ toast('Nincs mit menteni.'); return; }
+    var lines = ['Helyezés;Név;Osztály;Pontszám'];
+    list.forEach(function(r){
+      lines.push([r.rank, csvCell(r.e.name), csvCell(r.e.cls), fmtScore(r.e.score)].join(';'));
+    });
+    download('reflex3a-ranglista-' + stamp() + '.csv', '\ufeff' + lines.join('\r\n') + '\r\n', 'text/csv;charset=utf-8');
+    toast('CSV mentés letöltve.');
+  };
+
+  $('btnImport').onclick = function(){ $('fileImport').value = ''; $('fileImport').click(); };
+  $('fileImport').onchange = function(){
+    var f = this.files && this.files[0];
+    if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      var text = String(rd.result || '');
+      var parsed = /\.csv$/i.test(f.name) ? parseCsv(text) : parseJson(text);
+      if(!parsed || !parsed.length) parsed = parseJson(text) || parseCsv(text);
+      if(!parsed || !parsed.length){ toast('A fájlból nem sikerült eredményt beolvasni.'); return; }
+      pendingImport = parsed;
+      var btns = [{label:'Mégse'}];
+      if(visibleEntries().length){
+        btns.push({label:'Hozzáadás a mostanihoz', fn:function(){ applyImport(false); }});
+        btns.push({label:'Mostani lista cseréje', cls:'danger', fn:function(){ applyImport(true); }});
+      }else{
+        btns.push({label:'Betöltés', cls:'primary', fn:function(){ applyImport(true); }});
+      }
+      confirmBox('Betöltés fájlból', parsed.length + ' eredmény található a fájlban.', btns);
+    };
+    rd.readAsText(f, 'utf-8');
+  };
+  function applyImport(replace){
+    var add = pendingImport || [];
+    pendingImport = null;
+    if(replace) localClear();
+    add.forEach(function(x, i){
+      var e = localAdd(x.name, x.cls, x.score);   // fresh ids so old tombstones can't hide imported rows
+      e.ts = Date.now() + i;
+    });
+    page = 0; saveLocal(); render();
+    toast(add.length + ' eredmény betöltve.');
+    sync();
+  }
+  function parseJson(text){
+    try{
+      var o = JSON.parse(text);
+      var arr = Array.isArray(o) ? o : (o && Array.isArray(o.entries) ? o.entries : null);
+      if(!arr) return null;
+      arr = arr.map(function(e){
+        if(!e || typeof e !== 'object') return e;
+        if(e.cls === undefined && e.class !== undefined) e.cls = e.class;
+        if(e.cls === undefined && e.osztaly !== undefined) e.cls = e.osztaly;
+        if(e.name === undefined && e.nev !== undefined) e.name = e.nev;
+        if(e.score === undefined && e.pontszam !== undefined) e.score = e.pontszam;
+        return e;
+      }).filter(validEntry).map(function(e){ return { name: String(e.name).trim(), cls: String(e.cls).trim(), score: Number(e.score) }; });
+      return arr.length ? arr : null;
+    }catch(e){ return null; }
+  }
+  function parseCsv(text){
+    text = text.replace(/^\ufeff/, '');
+    var lines = text.split(/\r?\n/).filter(function(l){ return l.trim(); });
+    if(!lines.length) return null;
+    var sep = (lines[0].split(';').length >= lines[0].split(',').length) ? ';' : ',';
+    var out = [];
+    lines.forEach(function(line, idx){
+      var cells = splitCsv(line, sep).map(function(c){ return c.trim(); });
+      if(idx === 0 && cells.some(function(c){ return /^(n[eé]v|name)$/i.test(c); })) return;
+      var name, cls, score;
+      if(cells.length >= 4 && /^\d+\.?$/.test(cells[0])){ name = cells[1]; cls = cells[2]; score = cells[3]; }
+      else { name = cells[0]; cls = cells[1]; score = cells[2]; }
+      var sc = parseScore(score || '');
+      if(name && cls && sc !== null) out.push({ name: name, cls: cls, score: sc });
+    });
+    return out.length ? out : null;
+  }
+  function splitCsv(line, sep){
+    var res = [], cur = '', q = false;
+    for(var i=0;i<line.length;i++){
+      var c = line[i];
+      if(q){
+        if(c === '"'){ if(line[i+1] === '"'){ cur += '"'; i++; } else q = false; }
+        else cur += c;
+      }else{
+        if(c === '"') q = true;
+        else if(c === sep){ res.push(cur); cur = ''; }
+        else cur += c;
+      }
+    }
+    res.push(cur);
+    return res;
+  }
+
+  // ---------- fullscreen & display-only ----------
+  $('btnFull').onclick = function(){
+    if(!document.fullscreenElement){
+      var rq = document.documentElement.requestFullscreen;
+      if(rq){ var p = rq.call(document.documentElement); if(p && p.catch) p.catch(function(){}); }
+    }else{
+      document.exitFullscreen && document.exitFullscreen();
+    }
+  };
+  function setDisplayOnly(on){
+    document.body.classList.toggle('display-only', !!on);
+    $('btnDisplay').textContent = on ? '✎ Űrlap megjelenítése' : '📺 Csak ranglista';
+    lsSet(LS_VIEW, on ? '1' : '0');
+    setTimeout(function(){ render(true); }, 30);
+  }
+  $('btnDisplay').onclick = function(){ setDisplayOnly(!document.body.classList.contains('display-only')); };
+  $('btnShowForm').onclick = function(){ setDisplayOnly(false); fName.focus(); };
+
+  // ---------- modal ----------
+  function confirmBox(title, text, buttons){
+    $('mTitle').textContent = title;
+    $('mText').textContent = text;
+    $('mText').style.whiteSpace = 'pre-line';
+    var a = $('mActions'); a.innerHTML = '';
+    buttons.forEach(function(b){
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn ' + (b.cls || '');
+      btn.textContent = b.label;
+      btn.onclick = function(){ closeModal(); if(b.fn) b.fn(); if(!document.body.classList.contains('display-only')) fName.focus(); };
+      a.appendChild(btn);
+    });
+    $('overlay').classList.add('show');
+    var first = a.querySelector('.btn'); if(first) first.focus();
+  }
+  function closeModal(){ $('overlay').classList.remove('show'); }
+  $('overlay').addEventListener('click', function(e){ if(e.target === this) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  // ---------- toast ----------
+  var toastTimer;
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  // ---------- wiring ----------
+  window.addEventListener('resize', function(){ render(true); });
+  window.addEventListener('online', function(){ sync(); });
+  window.addEventListener('offline', function(){ online = false; setSyncStatus(); });
+  window.addEventListener('storage', function(e){
+    if(e.key === LS_KEY){ loadLocal(); render(); }
+  });
+  setInterval(function(){ if(!document.hidden) sync(); }, POLL_MS);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) sync(); });
+
+  loadLocal();
+  if(!lsOK && $('storageNotice')) $('storageNotice').hidden = false;
+  var wantDisplay = /(?:^|[?#&])(kijelzo|display)(?:=1)?(?:&|$)/i.test(location.search + location.hash) || lsGet(LS_VIEW) === '1';
+  setDisplayOnly(wantDisplay);
+  render(true);
+  if(!wantDisplay) fName.focus();
+  sync();
+})();
+</script>
+</body>
+</html>
