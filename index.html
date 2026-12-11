@@ -450,7 +450,12 @@
   .classtop .ct-item.silver{border-color:#c9d6ea}
   .classtop .ct-item.bronze{border-color:#e08a4a}
   .classtop .ct-item.bronze .ct-score{color:#ffb27a}
-  @media (orientation: landscape){ body:not(.display-only) .classtop{padding-right:13vw} }
+  @media (orientation: landscape){
+    body:not(.display-only) .classtop{padding-right:11vw; gap:.5vw}
+    body:not(.display-only) .classtop .ct-title{padding:0 .3vw; letter-spacing:.03em}
+    body:not(.display-only) .classtop .ct-item{gap:.45vw; padding:.5vh .35vw}
+    body:not(.display-only) .classtop .ct-cls{flex:0 0 auto; overflow:visible; text-overflow:clip}
+  }
   @media (orientation: portrait){
     .classtop{flex-wrap:wrap; justify-content:center; gap:.6vh 1.5vw; padding:1vh 1.5vw}
     .classtop .ct-title{flex:1 0 100%; justify-content:center; font-size:clamp(13px,2vw,28px)}
