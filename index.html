@@ -562,6 +562,7 @@
   var NET_TIMEOUT_MS = 8000;
   var PAGE_MS = 9000;
   var MIN_ROW = 58;     // px, below this we paginate
+  var MAX_PER_PAGE = 10; // max rows on one page
   var MAX_ROW = 170;
   function maxRow(){
     if(window.innerHeight > window.innerWidth) return 96;
@@ -874,11 +875,13 @@
 
     var h = rowsEl.clientHeight;
     var rowH;
-    if(h / list.length >= MIN_ROW){
+    // one page may hold at most MAX_PER_PAGE rows, and only as many as fit with MIN_ROW
+    var fit = Math.max(1, Math.floor(h / MIN_ROW));
+    if(list.length <= MAX_PER_PAGE && h / list.length >= MIN_ROW){
       pages = 1; perPage = list.length;
       rowH = Math.min(maxRow(), Math.floor(h / list.length));
     }else{
-      perPage = Math.max(1, Math.floor(h / MIN_ROW));
+      perPage = Math.max(1, Math.min(MAX_PER_PAGE, fit));
       pages = Math.ceil(list.length / perPage);
       rowH = Math.min(maxRow(), Math.floor(h / perPage));
     }
