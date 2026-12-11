@@ -373,10 +373,10 @@
   /* ---------- Portrait (álló) screens, e.g. 1080x1920 ---------- */
   @media (orientation: portrait){
     header{overflow:hidden}
-    .hwrap{flex-wrap:wrap; justify-content:center; gap:.6vh 3vw; row-gap:.8vh}
+    .hwrap{flex-direction:column; align-items:center; justify-content:center; gap:.5vh}
     .brand{flex:0 0 auto}
     .jugyu{font-size:clamp(34px,7.4vw,96px)}
-    .titles{flex:1 1 auto; min-width:0}
+    .titles{flex:0 0 auto; width:100%; min-width:0}
     .titles h1{font-size:clamp(30px,6.6vw,88px); white-space:nowrap}
     .plecsni{flex-direction:column; gap:.35vh; border-radius:26px; font-size:clamp(22px,4.9vw,56px); line-height:1.15; padding:1.1vh 4.5vw; max-width:100%}
     .plecsni .pl-sep{display:none}
@@ -515,11 +515,6 @@
         <span class="pl-sep" aria-hidden="true"></span>
         <span class="pl-item best"><b>2 menet</b> = <em>500</em> Fabatka</span>
       </div>
-    </div>
-    <div class="sats pods" aria-hidden="true">
-      <svg class="pod" viewBox="0 0 120 92" style="--c:#ff3b4e"><polygon class="pb" points="33,4 87,4 116,27 116,65 87,88 33,88 4,65 4,27"/><polygon class="pl" points="13,31 25,24 25,66 13,59"/><polygon class="pl" points="107,31 95,24 95,66 107,59"/><polygon class="pl" points="36,72 84,72 95,81 25,81"/><circle class="pr" cx="60" cy="40" r="15"/><circle class="pc" cx="60" cy="40" r="6.5"/><path class="px" d="M60 19v12M60 49v12M39 40h12M69 40h12"/></svg>
-      <svg class="pod" viewBox="0 0 120 92" style="--c:#4f7dff"><polygon class="pb" points="33,4 87,4 116,27 116,65 87,88 33,88 4,65 4,27"/><polygon class="pl" points="13,31 25,24 25,66 13,59"/><polygon class="pl" points="107,31 95,24 95,66 107,59"/><polygon class="pl" points="36,72 84,72 95,81 25,81"/><circle class="pr" cx="60" cy="40" r="15"/><circle class="pc" cx="60" cy="40" r="6.5"/><path class="px" d="M60 19v12M60 49v12M39 40h12M69 40h12"/></svg>
-      <svg class="pod" viewBox="0 0 120 92" style="--c:#22d8ff"><polygon class="pb" points="33,4 87,4 116,27 116,65 87,88 33,88 4,65 4,27"/><polygon class="pl" points="13,31 25,24 25,66 13,59"/><polygon class="pl" points="107,31 95,24 95,66 107,59"/><polygon class="pl" points="36,72 84,72 95,81 25,81"/><circle class="pr" cx="60" cy="40" r="15"/><circle class="pc" cx="60" cy="40" r="6.5"/><path class="px" d="M60 19v12M60 49v12M39 40h12M69 40h12"/></svg>
     </div>
   </div>
 </header>
