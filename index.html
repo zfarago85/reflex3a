@@ -527,7 +527,8 @@
   var NET_TIMEOUT_MS = 8000;
   var PAGE_MS = 9000;
   var MIN_ROW = 58;     // px, below this we paginate
-  var MAX_ROW = 170;    // px
+  var MAX_ROW = 170;
+  function maxRow(){ return (window.innerHeight > window.innerWidth) ? 96 : MAX_ROW; }   // állóban ne nőjenek óriásira a sorok    // px
 
   var $ = function(id){ return document.getElementById(id); };
   var fName = $('fName'), fClass = $('fClass'), fScore = $('fScore'), formErr = $('formErr');
@@ -792,11 +793,11 @@
     var rowH;
     if(h / list.length >= MIN_ROW){
       pages = 1; perPage = list.length;
-      rowH = Math.min(MAX_ROW, Math.floor(h / list.length));
+      rowH = Math.min(maxRow(), Math.floor(h / list.length));
     }else{
       perPage = Math.max(1, Math.floor(h / MIN_ROW));
       pages = Math.ceil(list.length / perPage);
-      rowH = Math.min(MAX_ROW, Math.floor(h / perPage));
+      rowH = Math.min(maxRow(), Math.floor(h / perPage));
     }
     if(page >= pages) page = pages - 1;
     if(page < 0) page = 0;
