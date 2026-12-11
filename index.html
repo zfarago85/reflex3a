@@ -424,6 +424,39 @@
     section.board{min-height:70vh}
     .pods{display:none}
   }
+
+  /* ---------- Top 3 osztály ---------- */
+  .classtop{
+    flex:0 0 auto; display:flex; align-items:stretch; gap:.8vw;
+    padding:.8vh 1vw; border-top:2px solid rgba(56,225,255,.45);
+    background:linear-gradient(90deg,rgba(42,21,112,.85),rgba(26,35,120,.85));
+  }
+  .classtop[hidden]{display:none}
+  .classtop .ct-title{
+    flex:0 0 auto; display:flex; align-items:center; padding:0 .6vw;
+    font-weight:900; text-transform:uppercase; letter-spacing:.06em;
+    font-size:clamp(12px,2vh,24px); color:#bff4ff; text-shadow:0 0 10px rgba(56,225,255,.8);
+  }
+  .classtop .ct-item{
+    flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; gap:1.2vw;
+    padding:.5vh .8vw; border-radius:14px; border:2px solid rgba(138,92,255,.55);
+    background:rgba(20,12,60,.55); font-weight:900;
+  }
+  .classtop .ct-rank{flex:0 0 auto; font-size:clamp(14px,2.4vh,30px); color:#d9ccff}
+  .classtop .ct-cls{flex:0 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:clamp(16px,3vh,38px); color:#f1edff}
+  .classtop .ct-score{flex:0 0 auto; font-size:clamp(16px,3.2vh,42px); color:var(--neon-cyan); text-shadow:0 0 12px rgba(56,225,255,.75); font-variant-numeric:tabular-nums}
+  .classtop .ct-item.gold{border-color:#ffc928; box-shadow:0 0 14px rgba(255,200,40,.3)}
+  .classtop .ct-item.gold .ct-cls,.classtop .ct-item.gold .ct-score{color:#ffd84d}
+  .classtop .ct-item.silver{border-color:#c9d6ea}
+  .classtop .ct-item.bronze{border-color:#e08a4a}
+  .classtop .ct-item.bronze .ct-score{color:#ffb27a}
+  @media (orientation: landscape){ body:not(.display-only) .classtop{padding-right:13vw} }
+  @media (orientation: portrait){
+    .classtop{flex-wrap:wrap; justify-content:center; gap:.6vh 1.5vw; padding:1vh 1.5vw}
+    .classtop .ct-title{flex:1 0 100%; justify-content:center; font-size:clamp(13px,2vw,28px)}
+    .classtop .ct-item{flex:1 1 28%; justify-content:center}
+    .classtop .ct-cls{flex:0 1 auto}
+  }
 </style>
 </head>
 <body>
@@ -504,6 +537,7 @@
       <button type="button" id="pgNext" aria-label="Következő oldal">▶</button>
       <button type="button" id="pgAuto" title="Automatikus lapozás be/ki">⏸</button>
     </div>
+    <div class="classtop" id="classTop" hidden aria-label="Top 3 osztály"></div>
   </section>
 </main>
 
@@ -765,6 +799,49 @@
       return { e: e, rank: rank };
     });
   }
+  // Osztálynév egységesítése: "3.a", "3a", "3/A", "3. A", "3-a", "3 a osztály" mind ugyanaz.
+  function classKey(c){
+    var s = String(c).toLowerCase();
+    try{ s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }catch(e){}
+    s = s.replace(/oszt[a]?ly/g, '');
+    return s.replace(/[^0-9a-z]/g, '');
+  }
+  function classLabel(c){
+    var s = String(c).trim().replace(/\s+/g, ' ');
+    var m = s.match(/^(\d+)\s*[\.\/\-_,]?\s*([A-Za-z\u00c0-\u017f])\s*\.?(\s*oszt[aá]ly)?$/i);
+    if(m) return m[1] + '.' + m[2].toLowerCase();
+    return s;
+  }
+  function classTop(list){
+    var map = {}, order = [];
+    list.forEach(function(r){
+      var k = classKey(r.e.cls) || String(r.e.cls).trim().toLowerCase();
+      if(!map[k]){ map[k] = { key:k, total:0, labels:{} }; order.push(k); }
+      map[k].total += Number(r.e.score) || 0;
+      var lab = classLabel(r.e.cls);
+      map[k].labels[lab] = (map[k].labels[lab] || 0) + 1;
+    });
+    var arr = order.map(function(k){
+      var g = map[k], best = null;
+      Object.keys(g.labels).forEach(function(l){ if(best === null || g.labels[l] > g.labels[best] || (g.labels[l] === g.labels[best] && l < best)) best = l; });
+      return { label: best, total: g.total };
+    });
+    arr.sort(function(a,b){ return b.total - a.total || (a.label < b.label ? -1 : 1); });
+    var rank = 0, prev = null;
+    arr.forEach(function(g){ if(prev === null || g.total !== prev) rank++; prev = g.total; g.rank = rank; });
+    return arr.filter(function(g){ return g.rank <= 3; });
+  }
+  function renderClassTop(){
+    var el = $('classTop'); if(!el) return;
+    var top = classTop(ranked());
+    if(!top.length){ el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = '<div class="ct-title">Top 3 osztály</div>' + top.map(function(g){
+      var m = g.rank === 1 ? 'gold' : g.rank === 2 ? 'silver' : 'bronze';
+      return '<div class="ct-item ' + m + '"><span class="ct-rank">' + g.rank + '.</span><span class="ct-cls">' + esc(g.label) + '</span><span class="ct-score">' + esc(fmtScore(g.total)) + '</span></div>';
+    }).join('');
+  }
+
   function fmtScore(n){
     return Number.isInteger(n) ? String(n) : String(Math.round(n*100)/100).replace('.', ',');
   }
@@ -777,6 +854,7 @@
   // ---------- rendering ----------
   var lastSig = '';
   function render(force){
+    renderClassTop();
     var list = ranked();
     $('stCount').textContent = String(list.length);
     $('stBest').textContent = list.length ? fmtScore(list[0].e.score) : '–';
