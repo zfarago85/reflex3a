@@ -364,6 +364,9 @@
     font-style:normal; color:#fff258;
     text-shadow:0 0 12px rgba(255,242,88,1), 0 0 26px rgba(255,180,0,.95);
   }
+  .karszalag-neon.akcio-main{
+    font-size:clamp(18px,3.6vh,44px); padding:.75vh 2vw; margin-top:.7vh;
+  }
 
   .pods{display:flex; gap:.8vw; align-items:center}
   .pod{width:clamp(44px,8vh,96px); height:auto; overflow:visible; animation:pulse 2.4s ease-in-out infinite}
@@ -396,6 +399,9 @@
     .karszalag-neon{
       display:inline-block; margin-top:.9vh; padding:.8vh 2.6vw; border-radius:999px;
       font-size:clamp(16px,3.1vw,36px); line-height:1.15; max-width:98%;
+    }
+    .karszalag-neon.akcio-main{
+      font-size:clamp(20px,4.2vw,48px); padding:1vh 3.2vw; margin-top:1vh;
     }
     .pods{gap:1.4vw}
     .pod{width:clamp(40px,8vw,110px)}
@@ -486,7 +492,7 @@
     :root{ --w-rank:38px; --w-class:60px; --w-score:100px; --w-del:28px; }
     body.display-only{ --w-del:0px; }
     .plecsni{font-size:18px; padding:.6vh 4vw; gap:2px; border-radius:16px}
-    .karszalag-neon{font-size:14.5px; padding:.55vh 3vw; white-space:normal; border-radius:16px; margin-top:.7vh}
+    .karszalag-neon, .karszalag-neon.akcio-main{font-size:16px; padding:.6vh 3.2vw; white-space:normal; border-radius:16px; margin-top:.7vh}
     .cols, .entry{column-gap:6px; padding:0 8px}
     .cols{font-size:11px; letter-spacing:.01em; height:32px; min-height:32px}
     .cols > div{min-width:0; white-space:nowrap; overflow:hidden}
@@ -528,12 +534,7 @@
     </div>
     <div class="titles">
       <h1>⚡ Reflex3a ⚡</h1>
-      <div class="plecsni" aria-label="Árak">
-        <span class="pl-item"><b>1 menet</b> = <em>300</em> Fabatka</span>
-        <span class="pl-sep" aria-hidden="true"></span>
-        <span class="pl-item best"><b>2 menet</b> = <em>500</em> Fabatka</span>
-      </div>
-      <div class="karszalag-neon" aria-label="Fesztivál karszalag akció">★ Fesztivál karszalaggal minden menet <em>200</em>! ★</div>
+      <div class="karszalag-neon akcio-main" aria-label="Árak">★ AKCIÓ! 1 menet = <em>100</em> Fabatka ★</div>
     </div>
   </div>
 </header>
