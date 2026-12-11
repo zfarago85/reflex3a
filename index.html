@@ -232,6 +232,109 @@
   }
   body.display-only .showform{display:block}
   .notice{font-size:clamp(11px,1.45vh,15px); color:#8a3b00; font-weight:700}
+
+  /* ---------- JUGYU Feszt: dark purple-blue neon theme ---------- */
+  :root{
+    --neon-purple:#b14bff; --neon-violet:#8a5cff; --neon-blue:#3d7bff; --neon-cyan:#38e1ff; --neon-pink:#ff4fd8;
+    --panel:rgba(22,14,58,.82); --panel-2:rgba(32,20,82,.9);
+    --ink:#f1edff; --muted:#b3a9e6;
+  }
+  body{
+    color:var(--ink);
+    background:
+      radial-gradient(ellipse at 15% 110%, rgba(177,75,255,.38), transparent 55%),
+      radial-gradient(ellipse at 90% -10%, rgba(56,140,255,.40), transparent 55%),
+      radial-gradient(circle at 50% 50%, rgba(90,40,200,.18), transparent 70%),
+      linear-gradient(160deg, #07041a 0%, #110a33 50%, #0a0f3a 100%);
+  }
+  header{
+    background:linear-gradient(100deg, #1b0b45 0%, #24136a 45%, #122a78 100%);
+    border-bottom:2px solid rgba(177,75,255,.75);
+    box-shadow:0 0 22px rgba(138,92,255,.55), 0 4px 18px rgba(0,0,0,.5);
+  }
+  .colorstrip span:nth-child(1){background:var(--neon-purple)!important; box-shadow:0 0 10px var(--neon-purple)}
+  .colorstrip span:nth-child(2){background:var(--neon-blue)!important; box-shadow:0 0 10px var(--neon-blue)}
+  .colorstrip span:nth-child(3){background:var(--neon-pink)!important; box-shadow:0 0 10px var(--neon-pink)}
+  .colorstrip span:nth-child(4){background:var(--neon-cyan)!important; box-shadow:0 0 10px var(--neon-cyan)}
+  .colorstrip span:nth-child(5){background:var(--neon-violet)!important; box-shadow:0 0 10px var(--neon-violet)}
+  .jugyu span{text-shadow:0 0 6px currentColor, 0 0 18px currentColor, 0 0 34px currentColor}
+  .jugyu .feszt{
+    margin-left:.28em; font-size:.62em; letter-spacing:.06em; vertical-align:.12em;
+    color:#fff; text-shadow:0 0 6px var(--neon-cyan), 0 0 16px var(--neon-blue), 0 0 34px var(--neon-purple);
+  }
+  .slogan{color:#cfc6ff; text-shadow:0 0 10px rgba(177,75,255,.8)}
+  .titles h1{color:#fff; text-shadow:0 0 8px var(--neon-cyan), 0 0 22px var(--neon-blue), 0 0 44px var(--neon-purple)}
+  .titles .school{color:#cfc6ff}
+  .hdrbtn{border-color:rgba(56,225,255,.7); box-shadow:0 0 10px rgba(56,225,255,.35), inset 0 0 10px rgba(177,75,255,.25)}
+  .hdrbtn:hover{background:rgba(177,75,255,.35)}
+
+  .card{
+    background:var(--panel); border:2px solid rgba(138,92,255,.65);
+    box-shadow:0 0 18px rgba(138,92,255,.35), inset 0 0 24px rgba(61,123,255,.10);
+    color:var(--ink);
+  }
+  .card h2, label{color:#d9ccff; text-shadow:0 0 10px rgba(177,75,255,.6)}
+  input[type=text]{background:rgba(8,5,28,.85); border-color:rgba(61,123,255,.7); color:#fff}
+  input[type=text]::placeholder{color:#7f76b8}
+  input[type=text]:focus{border-color:var(--neon-cyan); box-shadow:0 0 0 3px rgba(56,225,255,.25), 0 0 16px rgba(56,225,255,.6)}
+  input.invalid{border-color:#ff4f6d; background:rgba(60,8,24,.85)}
+  .err{color:#ff7a90}
+  .btn-add{
+    background:linear-gradient(180deg,#a64bff,#5a3bff 55%,#2f6bff); color:#fff;
+    box-shadow:0 4px 0 #1d1470, 0 0 18px rgba(138,92,255,.75);
+    text-shadow:0 0 8px rgba(255,255,255,.6);
+  }
+  .btn-add:active{box-shadow:0 2px 0 #1d1470, 0 0 18px rgba(138,92,255,.75)}
+  .tools .btn{background:rgba(40,26,100,.8); color:#dcd4ff; border-color:rgba(138,92,255,.6)}
+  .tools .btn:hover{background:rgba(70,44,160,.9); box-shadow:0 0 12px rgba(138,92,255,.6)}
+  .tools .btn.danger{background:rgba(80,12,40,.7); color:#ff9ab0; border-color:rgba(255,79,120,.6)}
+  .hint{color:var(--muted)}
+  .stat{background:rgba(40,26,100,.7); border:1px solid rgba(56,225,255,.35)}
+  .stat b{color:var(--neon-cyan); text-shadow:0 0 12px rgba(56,225,255,.8)}
+  .stat span{color:var(--muted)}
+  .toast{background:#1d1470; border:1px solid var(--neon-cyan); box-shadow:0 0 14px rgba(56,225,255,.5)}
+
+  section.board{
+    background:var(--panel); border:3px solid rgba(138,92,255,.7);
+    box-shadow:0 0 28px rgba(138,92,255,.45), 0 0 60px rgba(61,123,255,.2);
+  }
+  .cols{
+    background:linear-gradient(90deg,#2a1570,#1a2378);
+    color:#bff4ff; text-shadow:0 0 10px rgba(56,225,255,.8);
+    border-bottom:2px solid rgba(56,225,255,.6);
+  }
+  .entry{border-bottom:2px solid rgba(138,92,255,.25); color:#f1edff}
+  .entry:nth-child(even){background:rgba(61,123,255,.08)}
+  .badge{background:rgba(40,26,100,.9); border-color:rgba(138,92,255,.8); color:#d9ccff; box-shadow:0 0 10px rgba(138,92,255,.5)}
+  .entry .class{color:#b9c8ff}
+  .entry .score{color:var(--neon-cyan); text-shadow:0 0 12px rgba(56,225,255,.75)}
+  .del{color:#6f66a8}
+  .del:hover{background:rgba(255,79,120,.25); color:#ff7a90}
+
+  .entry.gold{background:linear-gradient(90deg,rgba(255,196,40,.30) 0%, rgba(255,170,0,.18) 60%, rgba(177,75,255,.14) 100%) !important; box-shadow:inset 8px 0 0 #ffc928, 0 0 18px rgba(255,200,40,.25)}
+  .entry.gold .name{color:#fff4c2; text-shadow:0 0 12px rgba(255,200,40,.7)}
+  .entry.gold .score{color:#ffd84d; text-shadow:0 0 14px rgba(255,200,40,.9)}
+  .entry.silver{background:linear-gradient(90deg,rgba(210,225,255,.22) 0%, rgba(170,190,240,.12) 60%, rgba(61,123,255,.12) 100%) !important; box-shadow:inset 8px 0 0 #c9d6ea, 0 0 14px rgba(200,215,255,.2)}
+  .entry.silver .name{color:#f2f6ff; text-shadow:0 0 10px rgba(200,215,255,.6)}
+  .entry.silver .score{color:#e4ecff; text-shadow:0 0 12px rgba(200,215,255,.8)}
+  .entry.bronze{background:linear-gradient(90deg,rgba(255,150,80,.26) 0%, rgba(220,120,60,.14) 60%, rgba(177,75,255,.12) 100%) !important; box-shadow:inset 8px 0 0 #e08a4a, 0 0 14px rgba(224,138,74,.22)}
+  .entry.bronze .name{color:#ffe0c8; text-shadow:0 0 10px rgba(224,138,74,.6)}
+  .entry.bronze .score{color:#ffb27a; text-shadow:0 0 12px rgba(255,160,90,.8)}
+
+  .empty{color:#b9aef0; text-shadow:0 0 12px rgba(138,92,255,.6)}
+  .pager{background:rgba(26,16,70,.9); border-top-color:rgba(138,92,255,.5); color:#d9ccff}
+  .pager button{background:rgba(40,26,100,.9); border-color:rgba(138,92,255,.7); color:#d9ccff}
+  .pager .prog{background:rgba(138,92,255,.3)}
+  .pager .prog i{background:linear-gradient(90deg,var(--neon-purple),var(--neon-cyan)); box-shadow:0 0 8px var(--neon-cyan)}
+
+  .overlay{background:rgba(4,2,16,.72)}
+  .modal{background:#150d3d; color:var(--ink); border-top-color:var(--neon-purple); box-shadow:0 0 40px rgba(138,92,255,.6)}
+  .modal h3{color:#d9ccff}
+  .modal .btn{background:rgba(40,26,100,.9); color:#dcd4ff; border-color:rgba(138,92,255,.6)}
+  .modal .btn.primary{background:linear-gradient(180deg,#a64bff,#2f6bff); color:#fff; border-color:var(--neon-purple)}
+  .sync{background:rgba(16,10,44,.88); color:#cfc6ff; border-color:rgba(138,92,255,.6)}
+  .sync.online i{background:#38e1ff; box-shadow:0 0 .6em #38e1ff}
+  .showform{background:rgba(16,10,44,.88); color:#cfc6ff; border-color:rgba(138,92,255,.6)}
 </style>
 </head>
 <body>
@@ -242,8 +345,8 @@
 <header>
   <div class="hwrap">
     <div class="brand">
-      <div class="jugyu" aria-label="Jugyu">
-        <span style="color:#4aa3ee">J</span><span style="color:#ffe14d">U</span><span style="color:#3fd47a">G</span><span style="color:#ffc83d">Y</span><span style="color:#ff5a5a">U</span>
+      <div class="jugyu" aria-label="JUGYU Feszt">
+        <span style="color:#4aa3ee">J</span><span style="color:#ffe14d">U</span><span style="color:#3fd47a">G</span><span style="color:#ffc83d">Y</span><span style="color:#ff5a5a">U</span><span class="feszt">Feszt</span>
       </div>
       <div class="slogan">Mert jugyusnak lenni jó!</div>
     </div>
