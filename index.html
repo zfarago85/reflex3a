@@ -462,6 +462,37 @@
     .classtop .ct-item{flex:1 1 28%; justify-content:center}
     .classtop .ct-cls{flex:0 1 auto}
   }
+
+  /* ---------- Mobil (telefon) nézet: csak keskeny képernyőkön, a nagy kijelzők változatlanok ---------- */
+  @media (max-width: 700px){
+    :root{ --w-rank:38px; --w-class:60px; --w-score:100px; --w-del:28px; }
+    body.display-only{ --w-del:0px; }
+    .plecsni{font-size:12.5px; padding:.4vh 2.5vw; gap:1.6vw}
+    .cols, .entry{column-gap:6px; padding:0 8px}
+    .cols{font-size:11px; letter-spacing:.01em; height:32px; min-height:32px}
+    .cols > div{min-width:0; white-space:nowrap; overflow:hidden}
+    .cols .c-score{padding-right:2px}
+    .entry .score{padding-right:2px; font-size:min(calc(var(--row-h, 90px) * .60), 17px)}
+    .badge{border-width:2px}
+    .entry .rank .badge{max-width:34px; max-height:34px}
+    .classtop .ct-item{flex-direction:column; gap:0; padding:.4vh .4vw; line-height:1.15}
+    .classtop .ct-rank{font-size:12px}
+    .classtop .ct-cls{flex:0 0 auto; max-width:100%; font-size:18px}
+    .classtop .ct-score{font-size:15px}
+    .pager{gap:6px; font-size:13px}
+    .pager button{padding:.2vh 6px}
+    .pager .prog{width:12vw}
+    /* a beviteli nézetben a ranglista kilóghat a main-ből: a jelző ne takarja a sorokat */
+    body:not(.display-only){height:auto; min-height:100%}
+    body:not(.display-only) main{flex:1 0 auto}
+    body:not(.display-only) .sync{position:static; align-self:flex-end; margin:0 8px 6px; font-size:11px}
+  }
+  @media (orientation: portrait) and (max-width: 700px){
+    body:not(.display-only) aside{grid-template-columns: minmax(0,1fr)}
+    .stats{flex-direction:row}
+    .stat span{white-space:nowrap}
+    input[type=text]{font-size:17px; padding:9px 10px}
+  }
 </style>
 </head>
 <body>
