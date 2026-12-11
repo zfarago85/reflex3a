@@ -203,6 +203,7 @@
     section.board{min-height:70vh}
     .sats{display:none}
   }
+  @media (orientation: landscape){ body:not(.display-only) aside{flex-basis:clamp(330px,27vw,440px)} }
   /* ---------- Display-only (TV) mode ---------- */
   body.display-only aside{display:none}
   body.display-only .del{visibility:hidden}
@@ -528,7 +529,11 @@
   var PAGE_MS = 9000;
   var MIN_ROW = 58;     // px, below this we paginate
   var MAX_ROW = 170;
-  function maxRow(){ return (window.innerHeight > window.innerWidth) ? 96 : MAX_ROW; }   // állóban ne nőjenek óriásira a sorok    // px
+  function maxRow(){
+    if(window.innerHeight > window.innerWidth) return 96;
+    if(!document.body.classList.contains('display-only')) return 68;   // beviteli nézet 720-as fekvő képernyőn
+    return MAX_ROW;
+  }   // állóban ne nőjenek óriásira a sorok    // px
 
   var $ = function(id){ return document.getElementById(id); };
   var fName = $('fName'), fClass = $('fClass'), fScore = $('fScore'), formErr = $('formErr');
