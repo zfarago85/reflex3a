@@ -194,6 +194,7 @@
   }
   .toast.show{display:block}
   body.display-only .toast{display:none !important}
+  body.display-only .sync{display:none !important}
 
   @media (max-width: 820px){
     body{overflow:auto}
@@ -367,6 +368,59 @@
   .brand{flex:0 0 auto}
   .jugyu{white-space:nowrap}
   .feszt{font-size:.5em; vertical-align:.18em}
+
+  /* ---------- Portrait (álló) screens, e.g. 1080x1920 ---------- */
+  @media (orientation: portrait){
+    header{overflow:hidden}
+    .hwrap{flex-wrap:wrap; justify-content:center; gap:.6vh 3vw; row-gap:.8vh}
+    .brand{flex:0 0 auto}
+    .jugyu{font-size:clamp(34px,7.4vw,96px)}
+    .titles{flex:1 1 auto; min-width:0}
+    .titles h1{font-size:clamp(30px,6.6vw,88px); white-space:nowrap}
+    .plecsni{font-size:clamp(14px,2.7vw,34px); padding:.5vh 2.2vw; max-width:100%}
+    .pods{gap:1.4vw}
+    .pod{width:clamp(40px,8vw,110px)}
+    main{flex-direction:column; gap:1.2vh}
+    aside{
+      flex:0 0 auto; width:100%;
+      display:grid; grid-template-columns: minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.5fr);
+      gap:1vw; align-items:stretch; overflow:visible;
+    }
+    aside > .card{margin:0}
+    aside > .card:first-child{
+      display:grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);
+      grid-template-rows: auto auto auto auto; gap:.3vh .8vw; align-items:end;
+    }
+    aside > .card:first-child h2{grid-column:1 / -1; grid-row:1; margin:0}
+    aside > .card:first-child label{margin:.2vh 0 0; grid-row:2}
+    aside > .card:first-child input{grid-row:3}
+    aside > .card:first-child label[for=fName], #fName{grid-column:1}
+    aside > .card:first-child label[for=fClass], #fClass{grid-column:2}
+    aside > .card:first-child label[for=fScore], #fScore{grid-column:3}
+    aside > .card:first-child .btn-add{grid-column:4; grid-row:3; margin:0; align-self:stretch; font-size:clamp(16px,2vw,28px); padding:.6vh .4vw}
+    aside > .card:first-child .err{grid-column:1 / -1; grid-row:4; min-height:0}
+    aside > .card:first-child .err:empty{display:none}
+    .stats{flex-direction:column; gap:.6vh}
+    .tools .btn{font-size:clamp(11px,1.5vw,18px)}
+    .hint{display:none}
+    section.board{flex:1 1 auto; min-height:0}
+  }
+  @media (orientation: portrait){
+    :root{ --w-rank:clamp(80px,11vw,140px); --w-class:clamp(120px,17vw,210px); --w-score:clamp(170px,25vw,300px); }
+    .cols{font-size:clamp(14px,2.6vw,30px); letter-spacing:.04em}
+    body:not(.display-only) aside{grid-template-columns: minmax(0,1fr) minmax(0,2.2fr)}
+    body:not(.display-only) aside > .card:first-child{grid-column:1 / -1}
+  }
+  @media (orientation: portrait) and (max-width: 820px){
+    body{overflow:auto}
+    aside{grid-template-columns: 1fr}
+    aside > .card:first-child{display:block}
+    aside > .card:first-child label{display:block}
+    aside > .card:first-child .btn-add{margin-top:1.4vh}
+    .stats{flex-direction:row}
+    section.board{min-height:70vh}
+    .pods{display:none}
+  }
 </style>
 </head>
 <body>
@@ -389,7 +443,6 @@
         <span class="pl-item best"><b>3 menet</b> = <em>500</em> Fabatka</span>
       </div>
     </div>
-    <button type="button" class="hdrbtn" id="btnDisplay" title="Az űrlap elrejtése, csak a ranglista látszik (TV-hez)">📺 Csak ranglista</button>
     <div class="sats pods" aria-hidden="true">
       <svg class="pod" viewBox="0 0 120 92" style="--c:#ff3b4e"><polygon class="pb" points="33,4 87,4 116,27 116,65 87,88 33,88 4,65 4,27"/><polygon class="pl" points="13,31 25,24 25,66 13,59"/><polygon class="pl" points="107,31 95,24 95,66 107,59"/><polygon class="pl" points="36,72 84,72 95,81 25,81"/><circle class="pr" cx="60" cy="40" r="15"/><circle class="pc" cx="60" cy="40" r="6.5"/><path class="px" d="M60 19v12M60 49v12M39 40h12M69 40h12"/></svg>
       <svg class="pod" viewBox="0 0 120 92" style="--c:#4f7dff"><polygon class="pb" points="33,4 87,4 116,27 116,65 87,88 33,88 4,65 4,27"/><polygon class="pl" points="13,31 25,24 25,66 13,59"/><polygon class="pl" points="107,31 95,24 95,66 107,59"/><polygon class="pl" points="36,72 84,72 95,81 25,81"/><circle class="pr" cx="60" cy="40" r="15"/><circle class="pc" cx="60" cy="40" r="6.5"/><path class="px" d="M60 19v12M60 49v12M39 40h12M69 40h12"/></svg>
@@ -459,7 +512,6 @@
   </div>
 </div>
 <div class="sync" id="sync" title="Szinkronizálás állapota"><i></i><span id="syncText">kapcsolódás…</span></div>
-<button type="button" class="showform" id="btnShowForm">✎ Űrlap megjelenítése</button>
 
 <script>
 (function(){
@@ -1006,12 +1058,8 @@
   };
   function setDisplayOnly(on){
     document.body.classList.toggle('display-only', !!on);
-    $('btnDisplay').textContent = on ? '✎ Űrlap megjelenítése' : '📺 Csak ranglista';
-    lsSet(LS_VIEW, on ? '1' : '0');
     setTimeout(function(){ render(true); }, 30);
   }
-  $('btnDisplay').onclick = function(){ setDisplayOnly(!document.body.classList.contains('display-only')); };
-  $('btnShowForm').onclick = function(){ setDisplayOnly(false); fName.focus(); };
 
   // ---------- modal ----------
   function confirmBox(title, text, buttons){
@@ -1052,10 +1100,11 @@
 
   loadLocal();
   if(!lsOK && $('storageNotice')) $('storageNotice').hidden = false;
-  var wantDisplay = /(?:^|[?#&])(kijelzo|display)(?:=1)?(?:&|$)/i.test(location.search + location.hash) || lsGet(LS_VIEW) === '1';
-  setDisplayOnly(wantDisplay);
+  // Alapból csak a ranglista látszik; az űrlap csak ?input=1 paraméterrel jelenik meg.
+  var wantInput = /(?:^|[?#&])input=1(?:&|$)/i.test(location.search + location.hash);
+  setDisplayOnly(!wantInput);
   render(true);
-  if(!wantDisplay) fName.focus();
+  if(wantInput) fName.focus();
   sync();
 })();
 </script>
